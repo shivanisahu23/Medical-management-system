@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{medicine_code}",
+ "creation": "2025-06-18 10:47:10.409508",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_jgit",
+  "amended_from",
+  "medicine_code",
+  "medicine_name",
+  "brand_name",
+  "packing_type",
+  "source_warehouse",
+  "column_break_stqr",
+  "is_prescription_required",
+  "mrp",
+  "storage_condition",
+  "price_per_tablet",
+  "total_tablet_in_strip",
+  "section_break_iwmc",
+  "description",
+  "section_break_oxyt",
+  "side_effects_if_any",
+  "column_break_urse",
+  "salt_composition",
+  "section_break_nbgl",
+  "total"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_jgit",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Medicine",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "medicine_code",
+   "fieldtype": "Link",
+   "label": "Medicine Code",
+   "options": "Item"
+  },
+  {
+   "fetch_from": "medicine_code.item_name",
+   "fieldname": "medicine_name",
+   "fieldtype": "Data",
+   "label": "Medicine Name"
+  },
+  {
+   "fieldname": "salt_composition",
+   "fieldtype": "Small Text",
+   "label": "Salt Composition"
+  },
+  {
+   "fetch_from": "medicine_code.custom_type",
+   "fieldname": "packing_type",
+   "fieldtype": "Select",
+   "label": "Packing Type"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_prescription_required",
+   "fieldtype": "Check",
+   "label": "Is prescription required?"
+  },
+  {
+   "description": "MRP per Pack",
+   "fieldname": "mrp",
+   "fieldtype": "Currency",
+   "label": "MRP"
+  },
+  {
+   "fieldname": "storage_condition",
+   "fieldtype": "Data",
+   "label": "Storage Condition"
+  },
+  {
+   "fieldname": "side_effects_if_any",
+   "fieldtype": "Small Text",
+   "label": "Side effects (if any)"
+  },
+  {
+   "fieldname": "price_per_tablet",
+   "fieldtype": "Float",
+   "label": "Price per tablet",
+   "precision": "2"
+  },
+  {
+   "fieldname": "total_tablet_in_strip",
+   "fieldtype": "Int",
+   "label": "Total Tablet in Strip"
+  },
+  {
+   "fieldname": "column_break_stqr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_oxyt",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_urse",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_iwmc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fetch_from": "medicine_code.brand",
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name"
+  },
+  {
+   "fieldname": "section_break_nbgl",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Float",
+   "label": "Total"
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse",
+   "options": "Warehouse"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-06-18 18:01:08.952596",
+ "modified_by": "Administrator",
+ "module": "Medical Management",
+ "name": "Medicine",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

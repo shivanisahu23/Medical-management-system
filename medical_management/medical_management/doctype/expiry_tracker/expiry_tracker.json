@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-16 10:50:49.635718",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "notify_before_days",
+  "enable_notification",
+  "email_to"
+ ],
+ "fields": [
+  {
+   "description": "Days before expiry to notify",
+   "fieldname": "notify_before_days",
+   "fieldtype": "Int",
+   "label": "Notify Before Days"
+  },
+  {
+   "default": "0",
+   "description": "Turn alerts on/off",
+   "fieldname": "enable_notification",
+   "fieldtype": "Check",
+   "label": "Enable Notification"
+  },
+  {
+   "description": "Email address to send alert to",
+   "fieldname": "email_to",
+   "fieldtype": "Data",
+   "label": "Email To",
+   "options": "Email"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-06-16 10:52:02.079504",
+ "modified_by": "Administrator",
+ "module": "Medical Management",
+ "name": "Expiry Tracker",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
