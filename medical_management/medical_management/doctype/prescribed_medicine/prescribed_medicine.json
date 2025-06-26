@@ -10,13 +10,21 @@
   "dosage",
   "frequency",
   "duration",
-  "warehouse",
   "column_break_wevr",
-  "type_of_medicine",
   "is_half_tablet",
-  "price_per_tablet",
+  "total_quantity",
+  "section_break_lzxc",
+  "warehouse",
+  "column_break_qzxd",
+  "type_of_medicine",
+  "section_break_lrsk",
   "total_tablets",
+  "price_per_tablet",
+  "column_break_csmw",
+  "total_tablet_in_strip",
+  "section_break_zpjd",
   "mrp",
+  "column_break_sbht",
   "total_price"
  ],
  "fields": [
@@ -53,6 +61,7 @@
    "reqd": 1
   },
   {
+   "depends_on": "eval:doc.type_of_medicine=='Tablet';",
    "fetch_from": "medicine.price_per_tablet",
    "fieldname": "price_per_tablet",
    "fieldtype": "Float",
@@ -61,6 +70,7 @@
   },
   {
    "default": "0",
+   "depends_on": "eval:doc.type_of_medicine=='Tablet';",
    "fieldname": "is_half_tablet",
    "fieldtype": "Check",
    "in_list_view": 1,
@@ -75,10 +85,11 @@
    "fetch_from": "medicine.mrp",
    "fieldname": "mrp",
    "fieldtype": "Float",
-   "in_list_view": 1,
+   "hidden": 1,
    "label": "MRP"
   },
   {
+   "depends_on": "eval:doc.type_of_medicine=='Tablet';",
    "fieldname": "total_tablets",
    "fieldtype": "Int",
    "in_list_view": 1,
@@ -88,6 +99,7 @@
    "fetch_from": "medicine.packing_type",
    "fieldname": "type_of_medicine",
    "fieldtype": "Select",
+   "hidden": 1,
    "label": "Type of Medicine"
   },
   {
@@ -101,14 +113,56 @@
    "fetch_from": "medicine.source_warehouse",
    "fieldname": "warehouse",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Warehouse"
+  },
+  {
+   "depends_on": "eval:doc.type_of_medicine == \"Tablet\"",
+   "fieldname": "section_break_lrsk",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Tablet Details"
+  },
+  {
+   "fieldname": "column_break_csmw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.type_of_medicine=='Tablet';",
+   "fetch_from": "medicine.total_tablet_in_strip",
+   "fieldname": "total_tablet_in_strip",
+   "fieldtype": "Int",
+   "label": "Total Tablet in strip"
+  },
+  {
+   "fieldname": "total_quantity",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Total Quantity"
+  },
+  {
+   "fieldname": "section_break_lzxc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_qzxd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_zpjd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_sbht",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-18 18:04:23.805980",
+ "modified": "2025-06-25 12:54:38.835244",
  "modified_by": "Administrator",
  "module": "Medical Management",
  "name": "Prescribed Medicine",

@@ -7,26 +7,26 @@
  "engine": "InnoDB",
  "field_order": [
   "section_break_jgit",
-  "amended_from",
   "medicine_code",
   "medicine_name",
   "brand_name",
-  "packing_type",
   "source_warehouse",
   "column_break_stqr",
   "is_prescription_required",
-  "mrp",
   "storage_condition",
+  "mrp",
+  "packing_type",
+  "section_break_jzjo",
   "price_per_tablet",
+  "column_break_gcdd",
   "total_tablet_in_strip",
   "section_break_iwmc",
   "description",
   "section_break_oxyt",
   "side_effects_if_any",
+  "amended_from",
   "column_break_urse",
-  "salt_composition",
-  "section_break_nbgl",
-  "total"
+  "salt_composition"
  ],
  "fields": [
   {
@@ -91,10 +91,10 @@
   {
    "fieldname": "price_per_tablet",
    "fieldtype": "Float",
-   "label": "Price per tablet",
-   "precision": "2"
+   "label": "Price per tablet"
   },
   {
+   "fetch_from": "medicine_code.custom_no_of_tablet",
    "fieldname": "total_tablet_in_strip",
    "fieldtype": "Int",
    "label": "Total Tablet in Strip"
@@ -127,25 +127,26 @@
    "label": "Brand Name"
   },
   {
-   "fieldname": "section_break_nbgl",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "total",
-   "fieldtype": "Float",
-   "label": "Total"
-  },
-  {
    "fieldname": "source_warehouse",
    "fieldtype": "Link",
    "label": "Source Warehouse",
    "options": "Warehouse"
+  },
+  {
+   "depends_on": "eval:doc.packing_type == \"Tablet\"",
+   "fieldname": "section_break_jzjo",
+   "fieldtype": "Section Break",
+   "label": "Tablet Details"
+  },
+  {
+   "fieldname": "column_break_gcdd",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-18 18:01:08.952596",
+ "modified": "2025-06-25 10:29:16.106281",
  "modified_by": "Administrator",
  "module": "Medical Management",
  "name": "Medicine",
