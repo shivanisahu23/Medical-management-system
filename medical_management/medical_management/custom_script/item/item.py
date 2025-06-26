@@ -1,5 +1,9 @@
 import frappe
 
+def validate(doc, method):
+    create_medicine_record(doc, method)
+
+
 def create_medicine_record(doc, method):
     if doc.custom_is_medicine == 1:
         existing_medicine = frappe.get_all(
@@ -29,14 +33,3 @@ def create_medicine_record(doc, method):
     else:
         frappe.msgprint("ℹ️ This item is not marked as a medicine.")
 
-    # price_doc = frappe.db.get_value(
-    #     "Item Price",
-    #     {"item_code": doc.item_code, "price_list": "Standard Selling"},
-    #     "price_list_rate"
-    # )
-    # if doc.custom_type == "tablet":
-    #     if price_doc and doc.custom_no_of_tablet:
-    #         doc.custom_price_per_tablet = price_doc / doc.custom_no_of_tablet
-    #     else:
-    #         doc.custom_price_per_tablet = 0
-    #         frappe.msgprint("Warning: Price or Number of Tablets is not set.")

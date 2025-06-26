@@ -52,8 +52,6 @@ class Prescription(Document):
     def on_submit(self):
         sales_order = self.create_sales_order()
         sales_invoice = self.create_sales_invoice(sales_order)
-
-        print(f"""\n\n\n\n\n\n\n {sales_order, sales_invoice} \n\n\n\n\n\n\n""")
         self.create_delivery_note(sales_invoice, sales_order)
 
 
@@ -61,12 +59,6 @@ class Prescription(Document):
         total_cost = 0
         dosage_types = {"Tablet", "Injection", "Powder"}
         flat_types = {"Syrup", "Ointment", "Cream", "Gel", "Inhaler", "Drops", "Spray", "Lotion", "Shampoo"}
-
-        # for r in self.medicine:
-        #     t = r.type_of_medicine
-
-        #     if t in dosage_types:
-        #         r.total_price = r.dosage * r.frequency * r.duration
 
         for r in self.medicine:
             t = r.type_of_medicine
@@ -113,7 +105,6 @@ class Prescription(Document):
                     frappe.msgprint(f"⚠️ total_tablet_in_strip is not set or zero for {row.medicine}")
 
             else:
-                # row.total_tablets = 1
                 row.total_quantity = 1
 
 
@@ -133,7 +124,7 @@ class Prescription(Document):
 
     
     def create_sales_order(self):
-        so = frappe.new_doc("Sales Order") # obj 
+        so = frappe.new_doc("Sales Order")
         so.customer = self.patient_name
         so.set_posting_time = 1
         so.transaction_date = self.prescription_date or frappe.utils.nowdate()
@@ -159,8 +150,7 @@ class Prescription(Document):
         si.set_posting_time = 1
         si.posting_date = self.prescription_date or frappe.utils.nowdate()
         si.due_date = self.prescription_date or frappe.utils.nowdate()
-
-        # so.items use this
+        
         so_items = frappe.get_all(
             "Sales Order Item",
             filters={"parent": so.name},
@@ -203,11 +193,6 @@ class Prescription(Document):
         )
 
         for item in si_items:
-            print(item.code)
-            # batch_no = get_available_batch(item.item_code, item.warehouse, item.qty)
-
-            # if not batch_no:
-            #     frappe.throw(f"No available batch found for item {item.item_code} in warehouse {item.warehouse}")
             for i in so_details:
                 if i.item_code == item.item_code:
                     dn.append("items", {
@@ -220,7 +205,6 @@ class Prescription(Document):
                         "so_detail": i.name,
                         "si_detail": item.name,
                         "use_serial_batch_fields":1 or 0
-                        # "batch_no": batch_no
                     })
 
         dn.flags.ignore_permissions = True

@@ -147,7 +147,7 @@ doc_events = {
 	# 	"on_trash": "method"
 	# }
     "Item":{
-        "validate": "medical_management.medical_management.custom_script.item.item.create_medicine_record"
+        "validate": "medical_management.medical_management.custom_script.item.item.validate"
     }
 }
 
