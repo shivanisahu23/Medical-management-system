@@ -17,8 +17,7 @@
   "section_break_cnzf",
   "medicine",
   "total_price",
-  "amended_from",
-  "connections_tab"
+  "amended_from"
  ],
  "fields": [
   {
@@ -93,37 +92,13 @@
    "fieldtype": "Select",
    "label": "Gender",
    "options": "Female\nMale\nTransgender\nOther"
-  },
-  {
-   "fieldname": "connections_tab",
-   "fieldtype": "Tab Break",
-   "label": "Connections",
-   "show_dashboard": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [
-  {
-   "link_doctype": "Sales Order",
-   "link_fieldname": "name",
-   "table_fieldname": "connections_tab"
-  },
-  {
-   "link_doctype": "Delivery Note",
-   "link_fieldname": "name"
-  },
-  {
-   "link_doctype": "Sales Invoice",
-   "link_fieldname": "name"
-  },
-  {
-   "link_doctype": "Payment Entry",
-   "link_fieldname": "name"
-  }
- ],
- "modified": "2025-06-23 16:05:43.071661",
+ "links": [],
+ "modified": "2025-06-25 12:15:08.713461",
  "modified_by": "Administrator",
  "module": "Medical Management",
  "name": "Prescription",

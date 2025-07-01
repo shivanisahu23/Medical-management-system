@@ -19,6 +19,18 @@ class Medicine(Document):
             self.mrp = price_doc
         else:
             frappe.msgprint(f"No price found in 'Standard Selling' for item {self.medicine_code}")
+
+
+        warehouse = frappe.db.get_value(
+            "Bin",
+            {"item_code": self.medicine_code, "actual_qty": [">", 0]},
+            "warehouse"
+        )
+        if warehouse:
+            self.source_warehouse = warehouse
+        else:
+            frappe.msgprint(f"No available quantity found in any warehouse for item {self.medicine_code}")
+
         
         if self.mrp and self.total_tablet_in_strip:
             try:
