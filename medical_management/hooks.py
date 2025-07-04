@@ -147,7 +147,7 @@ doc_events = {
 	# 	"on_trash": "method"
 	# }
     "Item":{
-        "validate": "medical_management.medical_management.custom_script.item.item.validate"
+        "on_update": "medical_management.medical_management.custom_script.item.item.on_update"
     }
 }
 
@@ -249,3 +249,14 @@ doc_events = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures =   [ {"dt":"Item","filters":
+                    {"item_name":
+                        ["in",
+                            [
+                                "Cetrizine 10mg"
+                            ]
+                        ]
+                    }
+                }]
+
+# fixtures =    {"dt":"Item"}
