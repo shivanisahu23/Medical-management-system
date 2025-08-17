@@ -6,10 +6,11 @@ frappe.pages['medicare-pharmacy-pa'].on_page_load = function (wrapper) {
     });
 
     $('#navbar-search').hide();
-        $('#icon-search').hide();
-        $('#es-line-notifications').hide();
-        $('#es-line-down').hide();
-        $('.navbar-nav').hide();
+    $('#icon-search').hide();
+    $('#es-line-notifications').hide();
+    $('#es-line-down').hide();
+    $('.navbar-nav').hide();
+    $('.sticky-top').hide();
 
 
 
@@ -218,6 +219,15 @@ frappe.pages['medicare-pharmacy-pa'].on_page_load = function (wrapper) {
         });
     });
 };
+
+
+
+
+
+
+
+
+
 
 
 

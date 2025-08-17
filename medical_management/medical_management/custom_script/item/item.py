@@ -28,3 +28,7 @@ def create_medicine_record(doc):
         else:
             medicine_doc.save()
             frappe.msgprint(f"ℹ️ Medicine record updated for: {doc.item_name}")
+
+        if doc.custom_type == "Tablet":
+            if doc.stock_uom == "Strip":
+                pass

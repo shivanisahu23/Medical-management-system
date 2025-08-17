@@ -146,7 +146,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-25 10:29:16.106281",
+ "modified": "2025-07-16 15:34:09.335958",
  "modified_by": "Administrator",
  "module": "Medical Management",
  "name": "Medicine",
@@ -167,7 +167,10 @@
   }
  ],
  "row_format": "Dynamic",
+ "search_fields": "medicine_name",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "medicine_name"
 }
